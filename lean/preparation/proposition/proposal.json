@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every integer $n\\ge 2$ and every real $p\\in(1,2)$",
+      "id": "dimension-and-parameter",
+      "lean_fragment": "∀ (n : ℕ), 2 ≤ n →\n    ∀ (p : ℝ), 1 < p → p < 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $\\mathcal{D}_n^1$ consists of positive definite Hermitian $n\\times n$ complex matrices of trace $1$.",
+      "id": "faithful-state-domain",
+      "lean_fragment": "Antitone spectrum ∧ (∀ i, 0 < spectrum i) ∧ (∑ i, spectrum i) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The metric is induced by pulling back the Hilbert–Schmidt inner product on the real space of Hermitian matrices along $A_p(\\rho)=p\\rho^{1/p}$, where $p=2/(1-\\alpha)$ and the matrix power is defined by spectral calculus.",
+      "id": "power-pullback",
+      "lean_fragment": "let x : Fin n → ℝ := fun i => p * Real.rpow (spectrum i) (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the scalar curvature $\\mathrm{Scal}_p$ of the quantum $\\alpha$-geometry",
+      "id": "scalar-curvature",
+      "lean_fragment": "let tangentTrace : ℝ := hessianTrace - normalHessian\n  let tangentSquareTrace : ℝ := hessianSquareTrace - 2 * normalHessianSquare + normalHessian ^ 2\n  (tangentTrace ^ 2 - tangentSquareTrace) / gradientSq",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=1}^{k}\\lambda_i^\\downarrow(\\rho)\\le\n\\sum_{i=1}^{k}\\lambda_i^\\downarrow(\\sigma)\n\\qquad (1\\le k<n).",
+      "id": "mixing-order",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → k < n →\n    (∑ i : Fin n, if i.val < k then mixed i else 0) ≤\n      (∑ i : Fin n, if i.val < k then lessMixed i else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrm{Scal}_p(\\rho)\\le \\mathrm{Scal}_p(\\sigma).",
+      "id": "weak-curvature-comparison",
+      "lean_fragment": "gibiliscoIsola42ScalarCurvature p mixed ≤\n          gibiliscoIsola42ScalarCurvature p lessMixed",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The inequality is strict whenever the two spectra, counted with multiplicity, differ.",
+      "id": "strict-curvature-comparison",
+      "lean_fragment": "(mixed ≠ lessMixed →\n          gibiliscoIsola42ScalarCurvature p mixed <\n            gibiliscoIsola42ScalarCurvature p lessMixed)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a9eea888dc7eda9cf9924d80603e5e3091a7fea",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full first clause in sorted spectral coordinates. It compares the scalar curvature of the quantum power-embedding metric in every allowed dimension and at every interior parameter, with a strict inequality when mixing changes the spectrum.",
+      "credit": "Paolo Gibilisco and Tommaso Isola formulated Conjecture 4.2 in §4.3 of arXiv:math-ph/0407007v2. Theorem 4.1 and the constant quantum curvatures at p = 1 and p = 2 are results reported in that version.",
+      "motivation": "Theorem 4.1 proves that the curvature of the embedded binary probability simplex decreases strictly under mixing for 1 < p < 2. Conjecture 4.2 asks whether scalar curvature has the same mixedness dependence on the full manifold of faithful quantum states.",
+      "statement": "Show that for every integer $n\\ge 2$ and every real $p\\in(1,2)$, the scalar curvature $\\mathrm{Scal}_p$ of the quantum $\\alpha$-geometry on $\\mathcal{D}_n^1$ is strictly Schur-decreasing in the authors' mixing order. Thus for $\\rho,\\sigma\\in\\mathcal{D}_n^1$ with $\\rho\\succ\\sigma$,\n$$\n\\mathrm{Scal}_p(\\rho)\\le \\mathrm{Scal}_p(\\sigma).\n$$\nThe inequality is strict whenever the two spectra, counted with multiplicity, differ.",
+      "title": "Strict Schur decrease of quantum α-geometry scalar curvature (Gibilisco–Isola Conjecture 4.2, first clause)"
+    },
+    "zh": {
+      "contribution": "冻结目标以递减谱坐标表述第一条的完整范围，比较所有容许维数及区间内参数下量子幂嵌入度量的标量曲率，并在混合改变特征值多重集时要求严格不等式。",
+      "credit": "Paolo Gibilisco 与 Tommaso Isola 在 arXiv:math-ph/0407007v2 第 4.3 节提出猜想 4.2。该版本给出定理 4.1 的平面曲线结果，并记载 p = 1 和 p = 2 的量子常曲率。",
+      "motivation": "定理 4.1 证明在 1 < p < 2 时，嵌入平面中的二元概率单纯形的曲线曲率随混合严格下降。猜想 4.2 询问完整的正定量子态流形上的标量曲率是否具有同样的变化方向。",
+      "statement": "证明对每个整数 $n\\ge 2$ 和每个实数 $p\\in(1,2)$，$\\mathcal{D}_n^1$ 上量子 $\\alpha$ 几何的标量曲率 $\\mathrm{Scal}_p$ 关于作者所用的混合次序严格 Schur 递减。也就是说，若 $\\rho,\\sigma\\in\\mathcal{D}_n^1$ 且 $\\rho\\succ\\sigma$，则\n$$\n\\mathrm{Scal}_p(\\rho)\\le \\mathrm{Scal}_p(\\sigma).\n$$\n当两个谱按重数计不同时，不等式严格成立。",
+      "title": "量子 α 几何标量曲率的严格 Schur 递减性（Gibilisco–Isola 猜想 4.2 第一条）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171916-F01E-GibiliscoIsolaQuantumSchurDecrease",
+  "review_scope": {
+    "boundary_cases": "The hypotheses include dimension two and repeated positive eigenvalues. Equal spectra satisfy the weak clause by equality. The paper’s p = 1 and p = 2 constant-curvature cases and rank-deficient states lie outside the target.",
+    "correspondence": {
+      "conclusion": "The curvature of the more mixed state is at most the curvature of the less mixed state, with strict inequality whenever their eigenvalue multisets differ.",
+      "correspondence": "The target uses all sorted positive trace-one spectra realized by diagonal states. Unitary invariance reduces the comparison to these spectra. The power embedding, Hermitian Hessian and Gauss equation give the curvature used in the target.",
+      "definitions": "Definitions 2.3–2.6 and 2.8 set the spectral mixing order and faithful state domain. Definitions 4.5–4.6 give the power-embedding metric and its scalar curvature.",
+      "hypotheses": "The two trace-one positive definite Hermitian states have the same finite dimension, and the decreasing spectral prefix sums of the more mixed state are at most those of the less mixed state.",
+      "reviewer": "site-review-d-FCybx0CwZWgJ7jlAeSZ2JA__m4sRfnZGd4TU-UF4M",
+      "scope": "The frozen proposition covers the whole first clause. The classical plane result is motivation, and the quantum cube-root result concerns p = 3 in the independent second clause.",
+      "source_statement": "Conjecture 4.2, §4.3, printed and PDF p. 11, first clause of arXiv:math-ph/0407007v2. For every n ≥ 2 and every 1 < p < 2, the quantum alpha scalar curvature is strictly Schur-decreasing."
+    },
+    "dependencies": "The file imports Mathlib for finite sums and real powers. The mathematical identification uses spectral calculus, unitary invariance, the Hessian of the trace power and the Gauss equation for a Euclidean hypersurface.",
+    "domains": "The dimension is any natural n ≥ 2, the parameter is any real 1 < p < 2, and both states are represented by antitone functions Fin n → ℝ with positive entries and sum one.",
+    "nonvacuity": "For every n ≥ 2 the uniform vector is more mixed than the vector obtained by adding a positive amount smaller than 1/n to its first entry and subtracting it from its last entry. Both spectra are faithful and they differ.",
+    "preparer": "site-publication-3a9eea888dc7eda9cf9924d80603e5e3091a7fea",
+    "reviewer": "site-review-d-FCybx0CwZWgJ7jlAeSZ2JA__m4sRfnZGd4TU-UF4M",
+    "source_sha256": "4ba889fb9b3ffad80807084d7004ad070fc478dd5c9fa62029d8acbd0be58ee1",
+    "target_digest": "c8ce96e49057388fe37010b142827e7213a58a20f7f5ffa1fdca1c0a88a4b477"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Gibilisco",
+      "Tommaso Isola"
+    ],
+    "locator": "§4.3, Conjecture 4.2, first clause, printed and PDF p. 11. Definitions 4.5–4.6 specify the quantum geometry and its scalar curvature.",
+    "path": "README.md",
+    "prior_credit": "Gibilisco and Isola proved the planar curve result in Theorem 4.1 and recorded constant curvature at the endpoints p = 1 and p = 2 in §4.3. In this version the strict quantum inequality for the open interval remains a conjecture.",
+    "revision": "3a9eea888dc7eda9cf9924d80603e5e3091a7fea",
+    "sha256": "4ba889fb9b3ffad80807084d7004ad070fc478dd5c9fa62029d8acbd0be58ee1"
+  },
+  "source_digest": "4ba889fb9b3ffad80807084d7004ad070fc478dd5c9fa62029d8acbd0be58ee1",
+  "sources": {
+    "README.md": {
+      "sha256": "4ba889fb9b3ffad80807084d7004ad070fc478dd5c9fa62029d8acbd0be58ee1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A faithful trace-one spectrum, listed in decreasing order. -/\ndef gibiliscoIsola42Spectrum {n : ℕ} (spectrum : Fin n → ℝ) : Prop :=\n  Antitone spectrum ∧ (∀ i, 0 < spectrum i) ∧ (∑ i, spectrum i) = 1\n\n/-- The paper's mixing order on decreasing trace-one spectra. -/\ndef gibiliscoIsola42MoreMixed {n : ℕ} (mixed lessMixed : Fin n → ℝ) : Prop :=\n  ∀ k : ℕ, 1 ≤ k → k < n →\n    (∑ i : Fin n, if i.val < k then mixed i else 0) ≤\n      (∑ i : Fin n, if i.val < k then lessMixed i else 0)\n\n/-- The Hessian coefficient of trace of the p-th power divided by p.\nAt coinciding eigenvalues it is the derivative of x ↦ x^(p-1). -/\nnoncomputable def gibiliscoIsola42Hessian (p x y : ℝ) : ℝ := by\n  classical\n  exact if x = y then\n    (p - 1) * Real.rpow x (p - 2)\n  else\n    (Real.rpow x (p - 1) - Real.rpow y (p - 1)) / (x - y)\n\n/-- Scalar curvature of the quantum alpha geometry in spectral coordinates.\nThe ordered-pair sums count both real Hermitian directions for each\noff-diagonal pair. The normal lies in the diagonal subspace. -/\nnoncomputable def gibiliscoIsola42ScalarCurvature {n : ℕ}\n    (p : ℝ) (spectrum : Fin n → ℝ) : ℝ :=\n  let x : Fin n → ℝ := fun i => p * Real.rpow (spectrum i) (1 / p)\n  let gradient : Fin n → ℝ := fun i => Real.rpow (x i) (p - 1)\n  let hessian : Fin n → Fin n → ℝ := fun i j => gibiliscoIsola42Hessian p (x i) (x j)\n  let gradientSq : ℝ := ∑ i, (gradient i) ^ 2\n  let hessianTrace : ℝ := ∑ i, ∑ j, hessian i j\n  let hessianSquareTrace : ℝ := ∑ i, ∑ j, (hessian i j) ^ 2\n  let normalHessian : ℝ := (∑ i, (gradient i) ^ 2 * hessian i i) / gradientSq\n  let normalHessianSquare : ℝ := (∑ i, (gradient i) ^ 2 * (hessian i i) ^ 2) / gradientSq\n  let tangentTrace : ℝ := hessianTrace - normalHessian\n  let tangentSquareTrace : ℝ := hessianSquareTrace - 2 * normalHessianSquare + normalHessian ^ 2\n  (tangentTrace ^ 2 - tangentSquareTrace) / gradientSq\n\n/-- Gibilisco–Isola Conjecture 4.2, first clause, arXiv:math-ph/0407007v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n →\n    ∀ (p : ℝ), 1 < p → p < 2 →\n      ∀ (mixed lessMixed : Fin n → ℝ),\n        gibiliscoIsola42Spectrum mixed →\n        gibiliscoIsola42Spectrum lessMixed →\n        gibiliscoIsola42MoreMixed mixed lessMixed →\n        gibiliscoIsola42ScalarCurvature p mixed ≤\n          gibiliscoIsola42ScalarCurvature p lessMixed ∧\n        (mixed ≠ lessMixed →\n          gibiliscoIsola42ScalarCurvature p mixed <\n            gibiliscoIsola42ScalarCurvature p lessMixed)\n",
+    "state": "preparing",
+    "target_digest": "c8ce96e49057388fe37010b142827e7213a58a20f7f5ffa1fdca1c0a88a4b477"
+  },
+  "target_id": "proposition"
+}

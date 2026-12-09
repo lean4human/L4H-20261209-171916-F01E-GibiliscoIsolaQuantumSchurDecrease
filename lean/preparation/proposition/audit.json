@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. The constant-curvature endpoints p = 1 and p = 2 and the logarithmic value p = ∞ lie outside the open interval.",
+      "clause": "dimension-and-parameter",
+      "conclusion": "For each admissible n and p the target requires the weak and spectrum-sensitive strict comparisons at that same n and p.",
+      "definitions": "The paper uses p for the power-embedding parameter, with alpha determined uniquely from p by alpha = 1 − 2/p.",
+      "dependencies": "The declaration uses the standard order on natural and real numbers to express the dimension and parameter restrictions.",
+      "hypotheses": "The guards 2 ≤ n, 1 < p and p < 2 give exactly the finite dimensions and open parameter interval of the first clause.",
+      "nonvacuity": "Dimension two and p = 3/2 are admissible, and in that dimension the faithful spectra (1/2, 1/2) and (3/4, 1/4) form a mixed pair.",
+      "quantifiers": "The target binds an arbitrary natural dimension and then an arbitrary real parameter before quantifying over pairs of spectra.",
+      "scope_and_credit": "Gibilisco and Isola give the dimension and interval in Conjecture 4.2, §4.3, first clause, of arXiv:math-ph/0407007v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are excluded by positive definiteness. Repeated positive eigenvalues, including the uniform spectrum, are included.",
+      "clause": "faithful-state-domain",
+      "conclusion": "Every admitted vector is realized by its diagonal positive definite Hermitian matrix and every admissible matrix yields an admitted vector.",
+      "definitions": "Antitone gives the decreasing eigenvalue order with repetitions, positivity gives positive definiteness and the full spectral sum gives the trace.",
+      "dependencies": "The Hermitian spectral theorem and unitary conjugation invariance of the pullback curvature justify passage between states and spectra.",
+      "hypotheses": "Each code spectrum must be positive at every index, have total one, and be antitone. Every density matrix in Definition 2.5 yields such a spectrum.",
+      "nonvacuity": "The constant function 1/n supplies an antitone positive trace-one vector for every allowed dimension.",
+      "quantifiers": "The target takes arbitrary functions from Fin n to the reals for both states, with the faithful spectrum predicate imposed on each.",
+      "scope_and_credit": "Definition 2.5 specifies the state space, Definition 2.6 counts eigenvalues with their multiplicities, and Definition 4.6 identifies the curvature domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula for the finite positive power is smooth at repeated positive eigenvalues. The p = 2 normalization yields the radius-two sphere used in §4.3.",
+      "clause": "power-pullback",
+      "conclusion": "The pullback is the metric induced on the positive level surface Tr(X^p)/p = p^(p−1), so its curvature can be computed intrinsically from that Euclidean hypersurface.",
+      "definitions": "The spectral theorem gives xᵢ = p λᵢ^(1/p). On the real Hermitian space the ambient Hilbert–Schmidt pairing is Tr(UV).",
+      "dependencies": "The correspondence uses the real trace inner product, matrix functional calculus, and Definition 4.5 together with the ordinary pullback construction in §3.",
+      "hypotheses": "Strict positivity of the state and of p makes the power map smooth on the cone and gives the smooth inverse X ↦ (X/p)^p on its image.",
+      "nonvacuity": "At the uniform state the embedded eigenvalues are p times (1/n)^(1/p), a positive vector on the stated level surface.",
+      "quantifiers": "The same embedding is applied at each faithful state for the chosen p, and the code applies its eigenvalue rule at every index i.",
+      "scope_and_credit": "Definition 4.5 specifies this single-map quantum alpha geometry. Proposition 6.2 uses a dualized pairing for the separate WYD geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When xᵢ = xⱼ the code uses (p−1)xᵢ^(p−2). Each i < j contributes two real Hermitian directions with that pair’s common coefficient, also at coincident eigenvalues.",
+      "clause": "scalar-curvature",
+      "conclusion": "Writing P for tangent projection, the code uses tr(PHP) = tr(H) − ⟨N,HN⟩ and tr((PHP)²) = tr(H²) − 2⟨N,H²N⟩ + ⟨N,HN⟩². The Gauss equation gives the difference of squared trace and trace of the square divided by S.",
+      "definitions": "For F(X) = Tr(X^p)/p the gradient has entries xᵢ^(p−1) and its differential H acts by the divided difference of x ↦ x^(p−1), with the derivative at equality.",
+      "dependencies": "The spectral derivative, the Euclidean hypersurface Gauss equation, and the real Hermitian basis give the curvature formula. Its extension at p = 2 yields (n²−1)(n²−2)/4 as on p. 11.",
+      "hypotheses": "Positive embedded eigenvalues and n ≥ 2 make S = ‖∇F‖² strictly positive. The regular level surface has unit normal N = ∇F/√S.",
+      "nonvacuity": "At the admissible uniform state S is the sum of n strictly positive squares, and the divided differences are evaluated in their derivative branch.",
+      "quantifiers": "The spectral formula applies to each admitted state, summing all ordered pairs of eigenvalue indices in the ambient traces.",
+      "scope_and_credit": "Definition 4.6 names the intrinsic scalar curvature of the metric in Definition 4.5. The displayed spectral computation is the formalization of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the only proper prefix has length one. At length n the totals agree and the empty prefix also agrees automatically.",
+      "clause": "mixing-order",
+      "conclusion": "Each Lean prefix sum uses exactly the first k entries via the zero-based condition i.val < k, with the same left-to-right ≤ as the paper.",
+      "definitions": "Definition 2.3 puts the more mixed vector on the left of ≻. Definition 2.6 transfers the order to Hermitian matrices via their decreasing spectra.",
+      "dependencies": "The order correspondence uses definitions 2.3 and 2.6, Antitone sorting, and the total-sum equality imposed by gibiliscoIsola42Spectrum.",
+      "hypotheses": "The spectra have already been sorted and both have total one. The equal-full-sum requirement of Definition 2.3 follows from those domain hypotheses.",
+      "nonvacuity": "For (1/2, 1/2) and (3/4, 1/4) in dimension two the left prefix is 1/2 and the right prefix is 3/4.",
+      "quantifiers": "For each pair of states the mixing premise checks every integer prefix length k from 1 through n−1.",
+      "scope_and_credit": "The orientation is the one used by Gibilisco and Isola on pp. 3–5 and is retained in the application to Conjecture 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical sorted spectra give equality by evaluating the same function at the same vector, including when the represented matrices are different.",
+      "clause": "weak-curvature-comparison",
+      "conclusion": "The weak conjunct compares the identical scalar curvature function at the two states, with the curvature of the more mixed spectrum on the left.",
+      "definitions": "Schur decrease in Definitions 2.4 and 2.8 means that the curvature of the more mixed argument is at most that of the less mixed argument.",
+      "dependencies": "The comparison uses the spectral curvature representation and the orientation fixed by Definitions 2.3, 2.6 and 2.8.",
+      "hypotheses": "Both input spectra belong to the faithful trace-one domain and the first is at least as mixed as the second in the paper’s order.",
+      "nonvacuity": "The weak conjunct applies both to identical faithful spectra and to the comparable unequal pair (1/2, 1/2) and (3/4, 1/4).",
+      "quantifiers": "For every admitted dimension and parameter the weak comparison applies to all faithful mixed pairs.",
+      "scope_and_credit": "This weak comparison is part of the strict Schur-decrease conjecture proposed by Gibilisco and Isola in the first clause of Conjecture 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues are allowed on either side. Distinct matrices on the same unitary orbit have equal curvature and their spectra coincide.",
+      "clause": "strict-curvature-comparison",
+      "conclusion": "The strict conjunct requires strictly smaller curvature on the more mixed side whenever the sorted spectra differ.",
+      "definitions": "Two antitone lists agree exactly when their eigenvalue multisets agree. For Hermitian matrices this is also equivalence under unitary conjugation.",
+      "dependencies": "Definition 2.4 gives strictness modulo permutation and Definition 2.6 transports the order to spectra. Unitary conjugation is isometric for the embedded metric.",
+      "hypotheses": "The extra hypothesis mixed ≠ lessMixed means that mixing changes the eigenvalue multiset, as in the strict spectral reading of Definition 2.4.",
+      "nonvacuity": "The uniform and perturbed two-dimensional spectra (1/2, 1/2) and (3/4, 1/4) give a strict-obligation instance for every allowed p.",
+      "quantifiers": "The strict implication is required for every pair under the same dimension, parameter, domain and mixing quantifiers as the weak comparison.",
+      "scope_and_credit": "Conjecture 4.2 explicitly asks for strict decrease in its first clause. Its second clause asks for strict increase over a disjoint parameter range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d8e9eee977da05abcfd766d39e0a2fb2f5c2c41849f285c8e2e0e878e3428a02",
+  "repository": "lean4human/L4H-20261209-171916-F01E-GibiliscoIsolaQuantumSchurDecrease",
+  "reviewer_operation": "site-review-d-FCybx0CwZWgJ7jlAeSZ2JA__m4sRfnZGd4TU-UF4M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the universal dimension and parameter restrictions, the positive trace-one state space, the normalized quantum embedding and its scalar curvature, the complete spectral mixing order, and both the weak and strict comparisons. The spectral theorem realizes every admitted sorted spectrum by a faithful state and unitary isometry preserves the curvature. Equal total sums follow from trace one and the strict condition matches unequal eigenvalue multisets. These obligations account for the first clause of Conjecture 4.2 under Definitions 2.3–2.6, 2.8 and 4.5–4.6.",
+  "source_digest": "4ba889fb9b3ffad80807084d7004ad070fc478dd5c9fa62029d8acbd0be58ee1",
+  "target_id": "proposition"
+}
