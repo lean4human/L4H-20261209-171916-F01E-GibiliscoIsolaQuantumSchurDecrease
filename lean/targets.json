@@ -24,6 +24,30 @@
           "value": "这条猜想考察在所有 $n\\ge 2$ 和 $1<p<2$ 下，由幂映射诱导的量子几何标量曲率是否随正定量子态的混合程度升高而严格下降。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypotheses include dimension two and repeated positive eigenvalues. Equal spectra satisfy the weak clause by equality. The paper’s p = 1 and p = 2 constant-curvature cases and rank-deficient states lie outside the target.",
+        "correspondence": {
+          "conclusion": "The curvature of the more mixed state is at most the curvature of the less mixed state, with strict inequality whenever their eigenvalue multisets differ.",
+          "correspondence": "The target uses all sorted positive trace-one spectra realized by diagonal states. Unitary invariance reduces the comparison to these spectra. The power embedding, Hermitian Hessian and Gauss equation give the curvature used in the target.",
+          "definitions": "Definitions 2.3–2.6 and 2.8 set the spectral mixing order and faithful state domain. Definitions 4.5–4.6 give the power-embedding metric and its scalar curvature.",
+          "hypotheses": "The two trace-one positive definite Hermitian states have the same finite dimension, and the decreasing spectral prefix sums of the more mixed state are at most those of the less mixed state.",
+          "reviewer": "site-review-d-FCybx0CwZWgJ7jlAeSZ2JA__m4sRfnZGd4TU-UF4M",
+          "scope": "The frozen proposition covers the whole first clause. The classical plane result is motivation, and the quantum cube-root result concerns p = 3 in the independent second clause.",
+          "source_statement": "Conjecture 4.2, §4.3, printed and PDF p. 11, first clause of arXiv:math-ph/0407007v2. For every n ≥ 2 and every 1 < p < 2, the quantum alpha scalar curvature is strictly Schur-decreasing."
+        },
+        "dependencies": "The file imports Mathlib for finite sums and real powers. The mathematical identification uses spectral calculus, unitary invariance, the Hessian of the trace power and the Gauss equation for a Euclidean hypersurface.",
+        "domains": "The dimension is any natural n ≥ 2, the parameter is any real 1 < p < 2, and both states are represented by antitone functions Fin n → ℝ with positive entries and sum one.",
+        "evidence": {
+          "audit_sha256": "e94645a21d18f105455eb418b401e50c7e65ee407dadcb54c1bba262cfd89a83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d8e9eee977da05abcfd766d39e0a2fb2f5c2c41849f285c8e2e0e878e3428a02"
+        },
+        "nonvacuity": "For every n ≥ 2 the uniform vector is more mixed than the vector obtained by adding a positive amount smaller than 1/n to its first entry and subtracting it from its last entry. Both spectra are faithful and they differ.",
+        "preparer": "site-publication-3a9eea888dc7eda9cf9924d80603e5e3091a7fea",
+        "reviewer": "site-review-d-FCybx0CwZWgJ7jlAeSZ2JA__m4sRfnZGd4TU-UF4M",
+        "source_sha256": "4ba889fb9b3ffad80807084d7004ad070fc478dd5c9fa62029d8acbd0be58ee1",
+        "target_digest": "c8ce96e49057388fe37010b142827e7213a58a20f7f5ffa1fdca1c0a88a4b477"
+      },
       "source": {
         "authors": [
           "Paolo Gibilisco",
@@ -35,7 +59,7 @@
         "revision": "3a9eea888dc7eda9cf9924d80603e5e3091a7fea",
         "sha256": "4ba889fb9b3ffad80807084d7004ad070fc478dd5c9fa62029d8acbd0be58ee1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8ce96e49057388fe37010b142827e7213a58a20f7f5ffa1fdca1c0a88a4b477"
     }
   }
