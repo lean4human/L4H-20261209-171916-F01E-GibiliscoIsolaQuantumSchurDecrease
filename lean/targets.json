@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171916-F01E-GibiliscoIsolaQuantumSchurDecrease",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that for every integer $n\\ge 2$ and every real $p\\in(1,2)$, the scalar curvature $\\mathrm{Scal}_p$ of the quantum $\\alpha$-geometry on $\\mathcal{D}_n^1$ is strictly Schur-decreasing in the authors' mixing order. Thus for $\\rho,\\sigma\\in\\mathcal{D}_n^1$ with $\\rho\\succ\\sigma$,\n$$\n\\mathrm{Scal}_p(\\rho)\\le \\mathrm{Scal}_p(\\sigma).\n$$\nThe inequality is strict whenever the two spectra, counted with multiplicity, differ.",
+          "title": "Strict Schur decrease of quantum α-geometry scalar curvature (Gibilisco–Isola Conjecture 4.2, first clause)",
+          "value": "The conjecture asks whether the scalar curvature of the power-embedding geometry strictly decreases as a faithful quantum state becomes more mixed, throughout $1<p<2$ and in every dimension $n\\ge 2$."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n\\ge 2$ 和每个实数 $p\\in(1,2)$，$\\mathcal{D}_n^1$ 上量子 $\\alpha$ 几何的标量曲率 $\\mathrm{Scal}_p$ 关于作者所用的混合次序严格 Schur 递减。也就是说，若 $\\rho,\\sigma\\in\\mathcal{D}_n^1$ 且 $\\rho\\succ\\sigma$，则\n$$\n\\mathrm{Scal}_p(\\rho)\\le \\mathrm{Scal}_p(\\sigma).\n$$\n当两个谱按重数计不同时，不等式严格成立。",
+          "title": "量子 α 几何标量曲率的严格 Schur 递减性（Gibilisco–Isola 猜想 4.2 第一条）",
+          "value": "这条猜想考察在所有 $n\\ge 2$ 和 $1<p<2$ 下，由幂映射诱导的量子几何标量曲率是否随正定量子态的混合程度升高而严格下降。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Gibilisco",
+          "Tommaso Isola"
+        ],
+        "locator": "§4.3, Conjecture 4.2, first clause, printed and PDF p. 11. Definitions 4.5–4.6 specify the quantum geometry and its scalar curvature.",
+        "path": "README.md",
+        "prior_credit": "Gibilisco and Isola proved the planar curve result in Theorem 4.1 and recorded constant curvature at the endpoints p = 1 and p = 2 in §4.3. In this version the strict quantum inequality for the open interval remains a conjecture.",
+        "revision": "3a9eea888dc7eda9cf9924d80603e5e3091a7fea",
+        "sha256": "4ba889fb9b3ffad80807084d7004ad070fc478dd5c9fa62029d8acbd0be58ee1"
+      },
+      "state": "preparing",
+      "target_digest": "c8ce96e49057388fe37010b142827e7213a58a20f7f5ffa1fdca1c0a88a4b477"
+    }
+  }
 }
